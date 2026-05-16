@@ -1,0 +1,12 @@
+.git
+.github
+node_modules
+lib
+bin
+tmp
+docker
+docker-compose.yml
+Procfile.dev
+spec
+.crystal-version
+.gitattributes

@@ -38,12 +38,12 @@ class Home::IndexPage < MarketingLayout
         end
 
         div class: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12" do
-          render_course_card("Advanced Cinematography", "Visual Arts", "08:45:00", "https://images.unsplash.com/photo-1492724441997-5dc865305da7?q=80&w=800&auto=format&fit=crop")
-          render_course_card("System Architecture", "Development", "12:20:00", "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=800&auto=format&fit=crop")
-          render_course_card("Sound Design Masterclass", "Music", "06:15:00", "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?q=80&w=800&auto=format&fit=crop")
-          render_course_card("Motion Graphics 101", "Visual Arts", "05:30:00", "https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=800&auto=format&fit=crop")
-          render_course_card("Scalable APIs with Go", "Development", "09:40:00", "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=800&auto=format&fit=crop")
-          render_course_card("UI Design Systems", "Design", "07:10:00", "https://images.unsplash.com/photo-1586717791821-3f44a563eb4c?q=80&w=800&auto=format&fit=crop")
+          render_course_card("Blues Lead Guitar", "Guitar", "08:45:00", "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?q=80&w=800&auto=format&fit=crop")
+          render_course_card("Funk Bass Essentials", "Bass", "12:20:00", "https://images.unsplash.com/photo-1583685595573-00994f318357?q=80&w=800&auto=format&fit=crop")
+          render_course_card("Acoustic Fingerstyle", "Guitar", "06:15:00", "https://images.unsplash.com/photo-1550985616-10810253b84d?q=80&w=800&auto=format&fit=crop")
+          render_course_card("Slap Bass Masterclass", "Bass", "05:30:00", "https://images.unsplash.com/photo-1593113598332-cd288d649433?q=80&w=800&auto=format&fit=crop")
+          render_course_card("Metal Riffing Techniques", "Guitar", "09:40:00", "https://images.unsplash.com/photo-1564186763535-ebb21ef5277f?q=80&w=800&auto=format&fit=crop")
+          render_course_card("Jazz Bass Grooves", "Bass", "07:10:00", "https://images.unsplash.com/photo-1541315356983-4ee059518db2?q=80&w=800&auto=format&fit=crop")
         end
       end
     end

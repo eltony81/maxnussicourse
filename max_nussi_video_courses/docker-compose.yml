@@ -4,7 +4,7 @@ services:
       context: .
       dockerfile: docker/development.dockerfile
     environment:
-      DATABASE_URL: postgres://root@cockroach:26257/lucky
+      DATABASE_URL: postgres://postgres:postgres@postgres:5432/max_nussi_video_courses_development
       DEV_HOST: "0.0.0.0"
     volumes:
       - .:/app:z
@@ -13,24 +13,38 @@ services:
       - app_bin:/app/bin:z
       - build_cache:/root/.cache:z
     depends_on:
-      - cockroach
+      - postgres
     ports:
       - 3000:3000 # This is the Lucky Server port
       - 3001:3001 # This is the Lucky watcher reload port
 
     entrypoint: ["docker/dev_entrypoint.sh"]
 
-  cockroach:
-    image: cockroachdb/cockroach:v24.3.6
-    command: start-single-node --insecure
+  postgres:
+    image: postgres:17
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: max_nussi_video_courses_development
     ports:
-      - "6543:26257"
-      - "8080:8080"
+      - "5432:5432"
     volumes:
-      - cockroach_data:/cockroach/cockroach-data:z
+      - postgres_data:/var/lib/postgresql/data:z
+
+  pgadmin:
+    image: dpage/pgadmin4
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
 
 volumes:
-  cockroach_data:
+  postgres_data:
   node_modules:
   shards_lib:
   app_bin:
