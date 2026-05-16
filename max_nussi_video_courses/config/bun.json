@@ -1,0 +1,13 @@
+{
+  "plugins": {
+    "css": [
+      "aliases",
+      "cssGlobs",
+      "config/plugins/postcss.js"
+    ],
+    "js": [
+      "aliases",
+      "jsGlobs"
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+/max_nussi_video_courses/node_modules/
+/max_nussi_video_courses/lib/
+
+# Build and Binary artifacts
+/max_nussi_video_courses/bin/
+/max_nussi_video_courses/.shards/
+/max_nussi_video_courses/public/assets/
+/max_nussi_video_courses/public/js/
+/max_nussi_video_courses/public/css/
+/max_nussi_video_courses/public/*manifest*.json
+*.dwarf
+
+# Environment and Secrets
+.env
+/max_nussi_video_courses/.env
+
+# Temporary files
+tmp/
+/max_nussi_video_courses/tmp/
+*.local.cr
+.DS_Store
+.history/
+
+# Logs
+yarn-error.log
+/max_nussi_video_courses/yarn-error.log
+
+# Lock files (optional, but following sub-project convention)
+/max_nussi_video_courses/shard.lock
+/max_nussi_video_courses/shards.lock
+yarn.lock
+/max_nussi_video_courses/yarn.lock

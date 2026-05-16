@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@source "../**/*.cr";
+
+/*
+  Add your own components and import them like this:
+  @import "components/my_new_component";
+*/
+
+/* Lucky generates 3 folders to help you organize your CSS:
+ *
+ *    - src/css/variables # Files for colors, spacing, etc.
+ *    - src/css/mixins # Put your mixin functions in files here
+ *    - src/css/components # CSS for your components
+ */
