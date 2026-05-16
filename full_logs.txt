@@ -1,0 +1,55 @@
+Installing bun packages...
+bun install v1.3.14 (0d9b296a)
+
+Checked 37 installs across 63 packages (no changes) [5.00ms]
+I: Dependencies are satisfied
+Waiting for postgres to be available...
+Finishing database setup...
+AppDatabase: Failed to connect to database 'max_nussi_video_courses_development' with username 'postgres'.
+Try this...
+
+  ▸ Check connection settings in 'config/database.cr'
+  ▸ Be sure the database exists (lucky db.create)
+  ▸ Check that you have access to connect to localhost on port 5432
+  ▸ If this is your first run, create a database named 'postgres' that this same user will have access to
+ (Avram::ConnectionError)
+  from lib/avram/src/avram/migrator/runner.cr:90:7 in 'create_db'
+  from lib/avram/src/avram/tasks/db/create.cr:20:5 in 'run_task'
+  from lib/avram/src/avram/tasks/db/base_task.cr:6:7 in 'call'
+  from lib/avram/src/avram/tasks/db/create.cr:1:1 in 'print_help_or_call'
+  from lib/lucky_task/src/lucky_task/runner.cr:29:9 in 'run'
+  from tasks.cr:25:1 in '__crystal_main'
+  from /usr/share/crystal/src/crystal/main.cr:129:5 in 'main_user_code'
+  from /usr/share/crystal/src/crystal/main.cr:115:7 in 'main'
+  from /usr/share/crystal/src/crystal/system/unix/main.cr:9:3 in 'main'
+  from /lib/x86_64-linux-gnu/libc.so.6 in '??'
+  from /lib/x86_64-linux-gnu/libc.so.6 in '__libc_start_main'
+  from tmp/tasks_binary in '_start'
+  from ???
+AppDatabase: Failed to connect to database 'max_nussi_video_courses_development' with username 'postgres'.
+Try this...
+
+  ▸ Check connection settings in 'config/database.cr'
+  ▸ Be sure the database exists (lucky db.create)
+  ▸ Check that you have access to connect to localhost on port 5432
+  ▸ If this is your first run, create a database named 'postgres' that this same user will have access to
+ (Avram::ConnectionError)
+  from lib/avram/src/avram/connection.cr:31:5 in 'try_connection!'
+  from lib/avram/src/avram/connection.cr:14:11 in 'open'
+  from lib/avram/src/avram/database.cr:206:15 in 'db'
+  from lib/avram/src/avram/database.cr:217:5 in 'exec:args:queryable'
+  from lib/avram/src/avram/database.cr:114:3 in 'exec'
+  from lib/avram/src/avram/migrator/runner.cr:137:7 in 'setup_migration_tracking_tables'
+  from lib/avram/src/avram/migrator/runner.cr:258:5 in 'run_pending_migrations'
+  from lib/avram/src/avram/tasks/db/migrate.cr:17:5 in 'run_task'
+  from lib/avram/src/avram/tasks/db/base_task.cr:6:7 in 'call'
+  from lib/avram/src/avram/tasks/db/migrate.cr:1:1 in 'print_help_or_call'
+  from lib/lucky_task/src/lucky_task/runner.cr:29:9 in 'run'
+  from tasks.cr:25:1 in '__crystal_main'
+  from /usr/share/crystal/src/crystal/main.cr:129:5 in 'main_user_code'
+  from /usr/share/crystal/src/crystal/main.cr:115:7 in 'main'
+  from /usr/share/crystal/src/crystal/system/unix/main.cr:9:3 in 'main'
+  from /lib/x86_64-linux-gnu/libc.so.6 in '??'
+  from /lib/x86_64-linux-gnu/libc.so.6 in '__libc_start_main'
+  from tmp/tasks_binary in '_start'
+  from ???

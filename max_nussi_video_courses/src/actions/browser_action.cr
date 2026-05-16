@@ -30,6 +30,7 @@ abstract class BrowserAction < Lucky::Action
   # access actions that inherit from 'BrowserAction' or you can
   # 'include Auth::AllowGuests' in individual actions to skip sign in.
   include Auth::RequireSignIn
+  include Auth::RequireUnblockedUser
 
   # `expose` means that `current_user` will be passed to pages automatically.
   #
@@ -40,6 +41,6 @@ abstract class BrowserAction < Lucky::Action
   # This method tells Authentic how to find the current user
   # The 'memoize' macro makes sure only one query is issued to find the user
   private memoize def find_current_user(id : String | User::PrimaryKeyType) : User?
-    UserQuery.new.id(id).first?
+    UserQuery.new.preload_enrollments(EnrollmentQuery.new.preload_course).id(id).first?
   end
 end

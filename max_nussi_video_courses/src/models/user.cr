@@ -6,6 +6,9 @@ class User < BaseModel
     column email : String
     column encrypted_password : String
     column admin : Bool
+    column blocked_at : Time?
+
+    has_many enrollments : Enrollment
   end
 
   def emailable : Carbon::Address

@@ -1,0 +1,20 @@
+.git
+.github
+GEMINI.md
+README.md
+
+# Ignore subproject artifacts
+max_nussi_video_courses/node_modules
+max_nussi_video_courses/lib
+max_nussi_video_courses/bin
+max_nussi_video_courses/tmp
+max_nussi_video_courses/spec
+max_nussi_video_courses/.crystal-version
+max_nussi_video_courses/.gitattributes
+
+# Ignore config files at root
+docker
+docker-compose.yml
+Dockerfile
+.dockerignore
+fly.toml

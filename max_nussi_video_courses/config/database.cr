@@ -1,10 +1,10 @@
 database_name = "max_nussi_video_courses_#{LuckyEnv.environment}"
 
 AppDatabase.configure do |settings|
-  if LuckyEnv.production?
-    settings.credentials = Avram::Credentials.parse(ENV["DATABASE_URL"])
+  if url = ENV["DATABASE_URL"]?
+    settings.credentials = Avram::Credentials.parse(url)
   else
-    settings.credentials = Avram::Credentials.parse?(ENV["DATABASE_URL"]?) || Avram::Credentials.new(
+    settings.credentials = Avram::Credentials.new(
       database: database_name,
       hostname: ENV["DB_HOST"]? || "localhost",
       port: ENV["DB_PORT"]?.try(&.to_i) || 5432,

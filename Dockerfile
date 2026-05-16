@@ -22,22 +22,22 @@ ENV PATH="/root/.bun/bin:${PATH}"
 WORKDIR /app
 
 # Install shards
-COPY shard.yml shard.lock ./
+COPY max_nussi_video_courses/shard.yml max_nussi_video_courses/shard.lock ./
 RUN shards install --production
 
 # Install JS dependencies
-COPY package.json bun.lock ./
+COPY max_nussi_video_courses/package.json max_nussi_video_courses/bun.lock ./
 RUN bun install
 
 # Copy configuration and source for asset building
 # Tailwind scanning requires .cr files, so we copy src/ and config/
-COPY config/ config/
-COPY src/ src/
+COPY max_nussi_video_courses/config/ config/
+COPY max_nussi_video_courses/src/ src/
 RUN bun run prod
 
 # Build the application and tasks
-COPY tasks.cr ./
-COPY db/migrations/ db/migrations/
+COPY max_nussi_video_courses/tasks.cr ./
+COPY max_nussi_video_courses/db/migrations/ db/migrations/
 RUN crystal build src/start_server.cr --release -o bin/app
 RUN crystal build tasks.cr --release -o bin/lucky
 

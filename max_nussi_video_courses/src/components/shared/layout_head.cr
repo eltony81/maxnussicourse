@@ -10,6 +10,8 @@ class Shared::LayoutHead < BaseComponent
       csrf_meta_tags
       responsive_meta_tag
       js_link "https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js", defer: "true"
+      js_link "https://cdn.plyr.io/3.7.8/plyr.js"
+      css_link "https://cdn.plyr.io/3.7.8/plyr.css"
 
       # Development helper used with the `lucky watch` command.
       # Reloads the browser when Crystal files are updated.

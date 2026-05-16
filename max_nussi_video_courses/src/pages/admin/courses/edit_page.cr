@@ -10,13 +10,29 @@ class Admin::Courses::EditPage < AdminLayout
   end
 
   private def render_course_form(op)
-    form_for Admin::Courses::Update.with(@course.id), class: "space-y-8 bg-zinc-950 border border-white/10 p-12 shadow-2xl rounded-2xl" do
+    form_for Admin::Courses::Update.with(@course.id), multipart: true, class: "space-y-8 bg-zinc-950 border border-white/10 p-12 shadow-2xl rounded-2xl" do
       mount Shared::Field, op.title, label_text: "Course Title"
       mount Shared::Field, op.description, label_text: "Description", &.textarea(rows: "4")
       mount Shared::Field, op.category, label_text: "Category"
-      mount Shared::Field, op.duration, label_text: "Duration"
-      mount Shared::Field, op.image_url, label_text: "Image URL"
-      mount Shared::Field, op.video_url, label_text: "Video URL"
+      mount Shared::Field, op.duration, label_text: "Duration", &.text_input(placeholder: "00:00:00", pattern: "[0-9]{2}:[0-9]{2}:[0-9]{2}")
+      
+      div class: "grid grid-cols-1 md:grid-cols-2 gap-8" do
+        div do
+          mount Shared::Field, op.image_file, label_text: "Course Image", &.file_input
+          if url = @course.image_url
+            para "Current Image:", class: "text-[10px] font-black tracking-widest text-zinc-500 uppercase mb-2"
+            a url, href: url, target: "_blank", class: "text-[10px] text-indigo-500 hover:text-indigo-400 break-all underline"
+          end
+        end
+
+        div do
+          mount Shared::Field, op.video_file, label_text: "Course Video", &.file_input
+          if url = @course.video_url
+            para "Current Video:", class: "text-[10px] font-black tracking-widest text-zinc-500 uppercase mb-2"
+            a url, href: url, target: "_blank", class: "text-[10px] text-indigo-500 hover:text-indigo-400 break-all underline"
+          end
+        end
+      end
       
       div class: "flex items-center space-x-4 p-4 bg-white/5 rounded-xl border border-white/5" do
         checkbox op.featured, class: "h-5 w-5 bg-zinc-900 border-white/10 rounded text-indigo-600 focus:ring-0 focus:ring-offset-0"

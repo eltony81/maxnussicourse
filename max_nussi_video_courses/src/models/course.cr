@@ -7,5 +7,9 @@ class Course < BaseModel
     column video_url : String
     column image_url : String
     column featured : Bool
+    column video_file_size : Int64?
+    column video_format : String?
+
+    has_many enrollments : Enrollment
   end
 end
