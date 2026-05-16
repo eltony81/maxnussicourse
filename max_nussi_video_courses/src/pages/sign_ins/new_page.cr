@@ -2,8 +2,9 @@ class SignIns::NewPage < AuthLayout
   needs operation : SignInUser
 
   def content
-    div class: "sm:mx-auto sm:w-full sm:max-w-md" do
-      h1 "Sign In", class: "text-center text-3xl font-extrabold text-gray-900 mb-8"
+    div class: "text-center mb-12" do
+      h1 "Log In", class: "text-4xl font-black tracking-tighter text-white"
+      para "Access your course library", class: "text-zinc-500 font-bold tracking-widest text-[10px] uppercase mt-2"
     end
     render_sign_in_form(@operation)
   end
@@ -12,14 +13,14 @@ class SignIns::NewPage < AuthLayout
     form_for SignIns::Create, class: "space-y-6" do
       sign_in_fields(op)
       
-      submit "Sign In", 
+      submit "LOG IN", 
         flow_id: "sign-in-button",
-        class: "w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 cursor-pointer"
+        class: "w-full bg-white text-black text-sm font-black tracking-widest py-5 hover:bg-gray-200 transition cursor-pointer"
     end
 
-    div class: "mt-6 flex items-center justify-between text-sm" do
-      link "Reset password", to: PasswordResetRequests::New, class: "font-medium text-indigo-600 hover:text-indigo-500"
-      link "Sign up", to: SignUps::New, class: "font-medium text-indigo-600 hover:text-indigo-500"
+    div class: "mt-12 pt-8 border-t border-white/5 flex flex-col space-y-4 text-center" do
+      link "Forgot your password?", to: PasswordResetRequests::New, class: "text-xs font-bold tracking-widest text-zinc-500 hover:text-white transition uppercase"
+      link "Need an account? Join now", to: SignUps::New, class: "text-xs font-bold tracking-widest text-zinc-500 hover:text-white transition uppercase"
     end
   end
 

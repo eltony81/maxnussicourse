@@ -1,35 +1,4 @@
-# This component is used to make it easier to render the same fields styles
-# throughout your app.
-#
-# Extensive documentation at: https://luckyframework.org/guides/frontend/html-forms#shared-components
-#
-# ## Basic usage:
-#
-#    # Renders a text input by default and will guess the label name "Name"
-#    mount Shared::Field, op.name
-#    # Call any of the input methods on the block
-#    mount Shared::Field, op.email, &.email_input
-#    # Add other HTML attributes
-#    mount Shared::Field, op.email, &.email_input(autofocus: "true")
-#    # Pass an explicit label name
-#    mount Shared::Field, attribute: op.username, label_text: "Your username"
-#
-# ## Customization
-#
-# You can customize this component so that fields render like you expect.
-# For example, you might wrap it in a div with a "field-wrapper" class.
-#
-#    div class: "field-wrapper"
-#      label_for field
-#      yield field
-#      mount Shared::FieldErrors, field
-#    end
-#
-# You may also want to have more components if your fields look
-# different in different parts of your app, e.g. `CompactField` or
-# `InlineTextField`
 class Shared::Field(T) < BaseComponent
-  # Raises a helpful error if component receives an unpermitted attribute
   include Lucky::CatchUnpermittedAttribute
 
   needs attribute : Avram::PermittedAttribute(T)
@@ -37,9 +6,9 @@ class Shared::Field(T) < BaseComponent
 
   def render(&)
     div class: "mb-6" do
-      label_for attribute, label_text, class: "block text-sm font-medium text-gray-700 mb-1"
+      label_for attribute, label_text, class: "block text-xs font-black tracking-widest text-zinc-500 mb-2 uppercase"
 
-      tag_defaults field: attribute, class: "appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" do |tag_builder|
+      tag_defaults field: attribute, class: "appearance-none block w-full px-4 py-4 bg-zinc-900 border border-white/10 rounded-xl text-white placeholder-zinc-600 focus:outline-none focus:border-white/30 focus:ring-0 sm:text-sm transition" do |tag_builder|
         yield tag_builder
       end
 
@@ -47,7 +16,6 @@ class Shared::Field(T) < BaseComponent
     end
   end
 
-  # Use a text_input by default
   def render
     render &.text_input
   end

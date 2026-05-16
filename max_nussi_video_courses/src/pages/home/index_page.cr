@@ -1,4 +1,6 @@
 class Home::IndexPage < MarketingLayout
+  needs courses : CourseQuery
+
   def content
     render_hero
     render_featured_courses
@@ -38,28 +40,25 @@ class Home::IndexPage < MarketingLayout
         end
 
         div class: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12" do
-          render_course_card("Blues Lead Guitar", "Guitar", "08:45:00", "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?q=80&w=800&auto=format&fit=crop")
-          render_course_card("Funk Bass Essentials", "Bass", "12:20:00", "https://images.unsplash.com/photo-1583685595573-00994f318357?q=80&w=800&auto=format&fit=crop")
-          render_course_card("Acoustic Fingerstyle", "Guitar", "06:15:00", "https://images.unsplash.com/photo-1550985616-10810253b84d?q=80&w=800&auto=format&fit=crop")
-          render_course_card("Slap Bass Masterclass", "Bass", "05:30:00", "https://images.unsplash.com/photo-1593113598332-cd288d649433?q=80&w=800&auto=format&fit=crop")
-          render_course_card("Metal Riffing Techniques", "Guitar", "09:40:00", "https://images.unsplash.com/photo-1564186763535-ebb21ef5277f?q=80&w=800&auto=format&fit=crop")
-          render_course_card("Jazz Bass Grooves", "Bass", "07:10:00", "https://images.unsplash.com/photo-1541315356983-4ee059518db2?q=80&w=800&auto=format&fit=crop")
+          @courses.each do |course|
+            render_course_card(course)
+          end
         end
       end
     end
   end
 
-  private def render_course_card(title, category, duration, image_url)
+  private def render_course_card(course)
     div class: "group cursor-pointer" do
       div class: "relative aspect-video overflow-hidden mb-6 bg-zinc-900" do
-        img src: image_url, alt: title, class: "w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-700 group-hover:scale-105"
+        img src: course.image_url, alt: course.title, class: "w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-700 group-hover:scale-105"
         div class: "absolute bottom-4 left-4" do
-          span category, class: "bg-white text-black text-[10px] font-black tracking-widest px-3 py-1 uppercase"
+          span course.category, class: "bg-white text-black text-[10px] font-black tracking-widest px-3 py-1 uppercase"
         end
       end
-      h4 title, class: "text-2xl font-black tracking-tighter mb-2 group-hover:text-zinc-400 transition"
+      h4 course.title, class: "text-2xl font-black tracking-tighter mb-2 group-hover:text-zinc-400 transition"
       div class: "flex items-center space-x-4 text-zinc-500" do
-        span duration, class: "text-[10px] font-bold tracking-widest uppercase"
+        span course.duration, class: "text-[10px] font-bold tracking-widest uppercase"
         span "•", class: "text-zinc-800"
         span "BEGINNER TO PRO", class: "text-[10px] font-bold tracking-widest uppercase"
       end

@@ -1,21 +1,33 @@
 class Me::ShowPage < MainLayout
   def content
-    h1 "This is your profile", class: "text-red-500"
-    h3 "Email:  #{@current_user.email}"
-    helpful_tips
-  end
+    div class: "max-w-4xl mx-auto" do
+      header class: "mb-12" do
+        h1 "Your Dashboard", class: "text-4xl font-black tracking-tighter mb-4"
+        para "Logged in as #{@current_user.email}", class: "text-zinc-500 font-bold tracking-widest text-xs uppercase"
+      end
 
-  private def helpful_tips
-    h3 "Next, you may want to:"
-    ul do
-      li { link_to_authentication_guides }
-      li "Modify this page: src/pages/me/show_page.cr"
-      li "Change where you go after sign in: src/actions/home/index.cr"
+      div class: "grid grid-cols-1 md:grid-cols-2 gap-8" do
+        div class: "bg-zinc-950 border border-white/10 p-8 rounded-2xl" do
+          h2 "MY COURSES", class: "text-xs font-black tracking-[0.2em] text-zinc-500 mb-6 uppercase"
+          para "You haven't enrolled in any courses yet.", class: "text-zinc-400 mb-8"
+          link "BROWSE CATALOG", to: Home::Index, class: "inline-block bg-white text-black text-[10px] font-black tracking-widest px-6 py-3 hover:bg-gray-200 transition"
+        end
+
+        div class: "bg-zinc-950 border border-white/10 p-8 rounded-2xl" do
+          h2 "ACCOUNT SETTINGS", class: "text-xs font-black tracking-[0.2em] text-zinc-500 mb-6 uppercase"
+          ul class: "space-y-4" do
+            li do
+              link "Change Password", to: Home::Index, class: "text-sm text-zinc-400 hover:text-white transition"
+            end
+            li do
+              link "Notification Preferences", to: Home::Index, class: "text-sm text-zinc-400 hover:text-white transition"
+            end
+            li class: "pt-4 border-t border-white/5" do
+              link "SIGN OUT", to: SignIns::Delete, flow_id: "sign-out-button", class: "text-[10px] font-black tracking-widest text-red-900 hover:text-red-500 transition uppercase"
+            end
+          end
+        end
+      end
     end
-  end
-
-  private def link_to_authentication_guides
-    a "Check out the authentication guides",
-      href: "https://luckyframework.org/guides/authentication"
   end
 end

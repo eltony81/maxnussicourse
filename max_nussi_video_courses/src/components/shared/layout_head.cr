@@ -9,6 +9,7 @@ class Shared::LayoutHead < BaseComponent
       js_link asset("js/app.js"), defer: "true", type: "module"
       csrf_meta_tags
       responsive_meta_tag
+      js_link "https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js", defer: "true"
 
       # Development helper used with the `lucky watch` command.
       # Reloads the browser when Crystal files are updated.

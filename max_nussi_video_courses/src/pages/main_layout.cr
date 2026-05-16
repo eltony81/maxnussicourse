@@ -1,26 +1,11 @@
-abstract class MainLayout
-  include Lucky::HTMLPage
-
+abstract class MainLayout < MarketingLayout
   # 'needs current_user : User' makes it so that the current_user
   # is always required for pages using MainLayout
   needs current_user : User
 
-  abstract def content
-  abstract def page_title
-
   # MainLayout defines a default 'page_title'.
-  #
-  # Add a 'page_title' method to your indivual pages to customize each page's
-  # title.
-  #
-  # Or, if you want to require every page to set a title, change the
-  # 'page_title' method in this layout to:
-  #
-  #    abstract def page_title : String
-  #
-  # This will force pages to define their own 'page_title' method.
   def page_title
-    "Welcome"
+    "Dashboard"
   end
 
   def render
@@ -29,17 +14,28 @@ abstract class MainLayout
     html lang: "en" do
       mount Shared::LayoutHead, page_title: page_title
 
-      body do
+      body class: "bg-black text-white antialiased font-sans flex flex-col min-h-screen" do
         mount Shared::FlashMessages, context.flash
-        render_signed_in_user
-        content
+        render_navigation
+        
+        main class: "flex-grow" do
+          div class: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12" do
+            content
+          end
+        end
+
+        render_footer
       end
     end
   end
 
-  private def render_signed_in_user
-    text current_user.email
-    text " - "
-    link "Sign out", to: SignIns::Delete, flow_id: "sign-out-button"
+  # We override current_user? and current_user from MarketingLayout
+  # to use the 'needs current_user'
+  private def current_user?
+    @current_user
+  end
+
+  private def current_user
+    @current_user
   end
 end

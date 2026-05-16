@@ -36,9 +36,15 @@ abstract class MarketingLayout
             end
           end
           div class: "flex items-center space-x-4" do
-            if current_user?
-              link "DASHBOARD", to: Me::Show, class: "text-sm font-bold tracking-widest text-white border border-white/20 px-6 py-2 hover:bg-white hover:text-black transition"
+            if u = current_user?
+              if u.admin?
+                link "ADMIN", to: Admin::Courses::Index, class: "text-sm font-bold tracking-widest bg-white text-black px-6 py-2 hover:bg-gray-200 transition"
+                link "DASHBOARD", to: Me::Show, class: "text-sm font-bold tracking-widest text-gray-400 hover:text-white transition"
+              else
+                link "DASHBOARD", to: Me::Show, class: "text-sm font-bold tracking-widest text-white border border-white/20 px-6 py-2 hover:bg-white hover:text-black transition"
+              end
             else
+              link "ADMIN", to: Admin::Courses::Index, class: "text-sm font-bold tracking-widest text-gray-400 hover:text-white transition"
               link "LOG IN", to: SignIns::New, class: "text-sm font-bold tracking-widest text-gray-400 hover:text-white transition"
               link "JOIN NOW", to: SignUps::New, class: "text-sm font-bold tracking-widest bg-white text-black px-6 py-2 hover:bg-gray-200 transition"
             end

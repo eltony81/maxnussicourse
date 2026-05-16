@@ -1,13 +1,5 @@
-abstract class AuthLayout
-  include Lucky::HTMLPage
-
-  abstract def content
-  abstract def page_title
-
+abstract class AuthLayout < MarketingLayout
   # The default page title. It is passed to `Shared::LayoutHead`.
-  #
-  # Add a `page_title` method to pages to override it. You can also remove
-  # This method so every page is required to have its own page title.
   def page_title
     "Welcome"
   end
@@ -18,18 +10,22 @@ abstract class AuthLayout
     html lang: "en" do
       mount Shared::LayoutHead, page_title: page_title
 
-      body class: "bg-gray-50 text-gray-900 antialiased" do
-        div class: "min-h-screen flex flex-col justify-center py-12 sm:px-6 lg:px-8" do
-          div class: "sm:mx-auto sm:w-full sm:max-w-md" do
-            mount Shared::FlashMessages, context.flash
-          end
+      body class: "bg-black text-white antialiased font-sans min-h-screen flex flex-col" do
+        render_navigation
+        
+        main class: "flex-grow flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden" do
+          # Background text decoration
+          div "AUTH", class: "absolute -bottom-20 -right-20 text-[20rem] font-black text-white/5 pointer-events-none select-none"
 
-          div class: "mt-8 sm:mx-auto sm:w-full sm:max-w-md" do
-            div class: "bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10" do
+          div class: "max-w-md w-full space-y-8 z-10" do
+            mount Shared::FlashMessages, context.flash
+            div class: "bg-zinc-950 border border-white/10 py-12 px-6 shadow-2xl rounded-2xl sm:px-10" do
               content
             end
           end
         end
+
+        render_footer
       end
     end
   end

@@ -7,87 +7,34 @@ class Errors::ShowPage
   def render
     html_doctype
     html lang: "en" do
-      head do
-        utf8_charset
-        title "Something went wrong"
-        load_lato_font
-        normalize_styles
-        error_page_styles
-      end
+      mount Shared::LayoutHead, page_title: "Error #{status_code}"
 
-      body do
-        div class: "container" do
-          h2 status_code, class: "status-code"
-          h1 message, class: "message"
+      body class: "bg-black text-white antialiased font-sans min-h-screen flex items-center justify-center p-4 overflow-hidden relative" do
+        # Background text decoration
+        div "ERROR", class: "absolute -bottom-20 -right-20 text-[20rem] font-black text-white/5 pointer-events-none select-none"
+        
+        div class: "max-w-xl w-full relative z-10" do
+          header class: "mb-12" do
+            link "MAXNUSSI", to: Home::Index, class: "text-2xl font-black tracking-tighter text-white"
+          end
 
-          ul class: "helpful-links" do
-            li do
-              a "Try heading back to home", href: "/", class: "helpful-link"
+          main do
+            h2 status_code, class: "text-xs font-black tracking-[0.4em] text-zinc-500 mb-4 uppercase"
+            h1 message, class: "text-5xl md:text-7xl font-black tracking-tighter mb-8 leading-none"
+            
+            para "The page you are looking for might have been moved, removed, or never existed. If you believe this is an error, please contact support.", class: "text-zinc-500 text-lg mb-12 max-w-md leading-relaxed"
+
+            div class: "flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6" do
+              link "GO HOME", to: Home::Index, class: "bg-white text-black text-sm font-black tracking-widest px-10 py-5 hover:bg-gray-200 transition text-center"
+              link "BROWSE COURSES", to: Home::Index, class: "border border-white/20 text-white text-sm font-black tracking-widest px-10 py-5 hover:bg-white hover:text-black transition text-center"
             end
+          end
+
+          footer class: "mt-32 pt-8 border-t border-white/5" do
+            para "© #{Time.local.year} MAXNUSSI. SYSTEM ERROR LOGGED.", class: "text-[10px] font-bold tracking-[0.2em] text-gray-700 uppercase"
           end
         end
       end
     end
-  end
-
-  def load_lato_font
-    css_link "https://fonts.googleapis.com/css?family=Lato"
-  end
-
-  def normalize_styles
-    style <<-CSS
-      /*! normalize.css v7.0.0 | MIT License | github.com/necolas/normalize.css */html{line-height:1.15;-ms-text-size-adjust:100%;-webkit-text-size-adjust:100%}body{margin:0}article,aside,footer,header,nav,section{display:block}h1{font-size:2em;margin:.67em 0}figcaption,figure,main{display:block}figure{margin:1em 40px}hr{box-sizing:content-box;height:0;overflow:visible}pre{font-family:monospace,monospace;font-size:1em}a{background-color:transparent;-webkit-text-decoration-skip:objects}abbr[title]{border-bottom:none;text-decoration:underline;text-decoration:underline dotted}b,strong{font-weight:inherit}b,strong{font-weight:bolder}code,kbd,samp{font-family:monospace,monospace;font-size:1em}dfn{font-style:italic}mark{background-color:#ff0;color:#000}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}audio,video{display:inline-block}audio:not([controls]){display:none;height:0}img{border-style:none}svg:not(:root){overflow:hidden}button,input,optgroup,select,textarea{font-family:sans-serif;font-size:100%;line-height:1.15;margin:0}button,input{overflow:visible}button,select{text-transform:none}[type=reset],[type=submit],button,html [type=button]{-webkit-appearance:button}[type=button]::-moz-focus-inner,[type=reset]::-moz-focus-inner,[type=submit]::-moz-focus-inner,button::-moz-focus-inner{border-style:none;padding:0}[type=button]:-moz-focusring,[type=reset]:-moz-focusring,[type=submit]:-moz-focusring,button:-moz-focusring{outline:1px dotted ButtonText}fieldset{padding:.35em .75em .625em}legend{box-sizing:border-box;color:inherit;display:table;max-width:100%;padding:0;white-space:normal}progress{display:inline-block;vertical-align:baseline}textarea{overflow:auto}[type=checkbox],[type=radio]{box-sizing:border-box;padding:0}[type=number]::-webkit-inner-spin-button,[type=number]::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}[type=search]::-webkit-search-cancel-button,[type=search]::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}details,menu{display:block}summary{display:list-item}canvas{display:inline-block}template{display:none}[hidden]{display:none}
-    CSS
-  end
-
-  def error_page_styles
-    style <<-CSS
-      body {
-        background-color: #f5f5f5;
-        color: #000;
-        font-family: 'Lato', sans-serif;
-        padding-top: 100px;
-      }
-
-      .helpful-links {
-        list-style-type: none;
-        margin: 0;
-        padding: 0;
-      }
-
-      .helpful-link {
-        color: #15A38B;
-      }
-
-      .status-code {
-        opacity: 0.4;
-        font-size: 26px;
-        font-weight: normal;
-      }
-
-      .message {
-        font-size: 34px;
-        line-height: 56px;
-        font-weight: normal;
-      }
-
-      .container {
-        margin: 0 auto;
-        max-width: 450px;
-        padding: 55px;
-      }
-
-      @media only screen and (max-width: 500px) {
-        .status-code {
-          font-size: 18px;
-        }
-
-        .message {
-          font-size: 26px;
-          line-height: 40px;
-          margin: 20px 0 35px 0;
-        }
-      }
-    CSS
   end
 end
