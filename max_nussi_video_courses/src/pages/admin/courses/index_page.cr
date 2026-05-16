@@ -12,7 +12,12 @@ class Admin::Courses::IndexPage < AdminLayout
             this.$nextTick(() => {
               if (!this.player) {
                 console.log('First time initialization');
-                this.player = new Plyr(this.$refs.videoElement, { ratio: '16:9' });
+                this.player = new Plyr(this.$refs.videoElement, { 
+                  ratio: '16:9',
+                  controls: [
+                    'play-large', 'play', 'progress', 'current-time', 'mute', 'volume', 'captions', 'settings', 'pip', 'airplay', 'fullscreen'
+                  ]
+                });
                 this.player.once('ready', () => {
                   console.log('Plyr ready event fired');
                   this.player.source = {
