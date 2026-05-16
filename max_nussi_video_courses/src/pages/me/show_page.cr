@@ -1,6 +1,6 @@
 class Me::ShowPage < MainLayout
   def content
-    h1 "This is your profile"
+    h1 "This is your profile", class: "text-red-500"
     h3 "Email:  #{@current_user.email}"
     helpful_tips
   end

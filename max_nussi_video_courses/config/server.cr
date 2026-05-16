@@ -46,6 +46,10 @@ Lucky::ForceSSLHandler.configure do |settings|
   settings.enabled = false
 end
 
+Lucky::ProtectFromForgery.configure do |settings|
+  settings.allow_forgery_protection = !LuckyEnv.test?
+end
+
 # Set a unique ID for each HTTP request.
 # To enable the request ID, uncomment the lines below.
 # You can set your own custom String, or use a random UUID.
