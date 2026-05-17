@@ -11,14 +11,10 @@ primary_region = "ams"
   min_machines_running = 0
   processes = ["app"]
 
-[[vm]]
-  memory = "512mb"
-  cpu_kind = "shared"
-  cpus = 1
-
 [deploy]
   release_command = "/app/bin/lucky db.migrate"
 
 [env]
   LUCKY_ENV = "production"
   PORT = "8080"
+  # S3_PUBLIC_ENDPOINT is left blank to use the R2 default URL logic in storage.cr
