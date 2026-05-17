@@ -9,6 +9,7 @@ class User < BaseModel
     column blocked_at : Time?
 
     has_many enrollments : Enrollment
+    has_many lesson_completions : LessonCompletion
   end
 
   def emailable : Carbon::Address

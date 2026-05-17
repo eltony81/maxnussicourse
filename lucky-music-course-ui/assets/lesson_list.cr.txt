@@ -1,0 +1,52 @@
+class Courses::LessonList < BaseComponent
+  needs lessons : LessonQuery
+  needs current_lesson_id : Int64?
+  needs completed_lesson_ids : Array(Int64)
+
+  def render
+    div class: "space-y-2" do
+      lessons.each do |lesson|
+        render_lesson_item(lesson)
+      end
+    end
+  end
+
+  private def render_lesson_item(lesson)
+    is_active = lesson.id == current_lesson_id
+    is_completed = completed_lesson_ids.includes?(lesson.id)
+
+    link to: Courses::Lessons::Show.with(lesson.id), 
+         class: "flex items-center p-3 rounded-lg transition-all group #{item_classes(is_active)}" do
+      
+      div class: "mr-3" do
+        if is_completed
+          render_check_icon
+        else
+          span class: "text-xs font-mono text-slate-500 group-hover:text-brand-primary" do
+            text lesson.position.to_s.rjust(2, '0')
+          end
+        end
+      end
+
+      span class: "text-sm font-medium flex-1" do
+        text lesson.title
+      end
+
+      if is_active
+        div class: "w-1.5 h-1.5 rounded-full bg-brand-primary shadow-glow"
+      end
+    end
+  end
+
+  private def item_classes(is_active)
+    if is_active
+      "bg-slate-800 text-brand-primary border border-brand-primary/30"
+    else
+      "text-slate-400 hover:bg-slate-800/50 hover:text-slate-200"
+    end
+  end
+
+  private def render_check_icon
+    svg_icon "check-circle", class: "w-5 h-5 text-green-500"
+  end
+end

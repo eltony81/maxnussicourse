@@ -1,0 +1,41 @@
+class Courses::Index::CourseCard < BaseComponent
+  needs course : Course
+  needs progress : Int32
+
+  def render
+    div class: "bg-bg-card border border-slate-700/50 rounded-2xl overflow-hidden group hover:border-brand-primary/50 transition-all duration-300 shadow-2xl" do
+      # Course Image/Video Thumbnail Placeholder
+      div class: "aspect-video bg-slate-900 relative overflow-hidden" do
+        div class: "absolute inset-0 bg-gradient-to-t from-bg-dark to-transparent opacity-60"
+        # Progress Badge
+        div class: "absolute top-4 right-4 bg-bg-dark/80 backdrop-blur-md px-2 py-1 rounded-md border border-slate-700" do
+          span class: "text-[10px] font-bold text-brand-primary" do
+            text "#{progress}% COMPLETE"
+          end
+        end
+      end
+
+      div class: "p-6" do
+        h3 class: "text-xl font-bold text-slate-100 mb-2 group-hover:text-brand-primary transition-colors" do
+          text course.title
+        end
+        
+        p class: "text-slate-400 text-sm mb-6 line-clamp-2" do
+          text course.description || "Master the foundations of music with this comprehensive video course."
+        end
+
+        mount Shared::ProgressBar, percent: progress
+
+        div class: "mt-6 flex items-center justify-between" do
+          link "RESUME", 
+            to: Courses::Show.with(course.id), 
+            class: "text-xs font-black tracking-widest text-brand-primary hover:text-amber-400 transition-colors"
+          
+          div class: "flex -space-x-2" do
+            # Avatars or other metadata could go here
+          end
+        end
+      end
+    end
+  end
+end

@@ -49,24 +49,29 @@ class Me::ShowPage < MainLayout
             
             enrollments = @current_user.enrollments!
             if enrollments.any?
-              ul class: "space-y-4 mb-8" do
+              ul class: "space-y-6 mb-8" do
                 enrollments.each do |enrollment|
                   course = enrollment.course!
-                  li class: "flex justify-between items-center group" do
-                    div class: "flex items-center space-x-3" do
-                      img src: course.image_url, 
-                          style: "width: 40px; height: 40px; min-width: 40px;", 
-                          class: "rounded-sm object-cover grayscale group-hover:grayscale-0 transition duration-500"
-                      div do
-                        span course.title, class: "text-white font-bold block"
-                        span course.duration, class: "text-[10px] text-zinc-500 font-black tracking-widest"
+                  li class: "group" do
+                    div class: "flex justify-between items-center mb-3" do
+                      div class: "flex items-center space-x-3" do
+                        img src: course.image_url, 
+                            style: "width: 40px; height: 40px; min-width: 40px;", 
+                            class: "rounded-sm object-cover grayscale group-hover:grayscale-0 transition duration-500"
+                        div do
+                          span course.title, class: "text-white font-bold block"
+                          if dur = course.duration
+                            span dur, class: "text-[10px] text-zinc-500 font-black tracking-widest"
+                          end
+                        end
+                      end
+                      if url = course.video_url
+                        button "WATCH", 
+                               "@click": "playVideo('#{url}', '#{course.video_format || "mp4"}')",
+                               class: "text-[10px] font-black tracking-widest text-brand-primary hover:text-amber-400 transition underline uppercase"
                       end
                     end
-                    if url = course.video_url
-                      button "WATCH", 
-                             "@click": "playVideo('#{url}', '#{course.video_format || "mp4"}')",
-                             class: "text-[10px] font-black tracking-widest text-indigo-500 hover:text-indigo-400 transition underline uppercase"
-                    end
+                    mount Shared::ProgressBar, percent: enrollment.progress_percentage
                   end
                 end
               end

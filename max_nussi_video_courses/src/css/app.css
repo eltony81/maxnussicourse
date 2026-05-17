@@ -2,6 +2,19 @@
 
 @source "../**/*.cr";
 
+@theme {
+  --color-brand-primary: #f59e0b; /* Amber 500 */
+  --color-brand-secondary: #78350f; /* Amber 900 */
+  --color-bg-dark: #0f172a; /* Slate 950 */
+  --color-bg-card: #1e293b; /* Slate 800 */
+  
+  --shadow-glow: 0 0 15px rgba(245, 158, 11, 0.4);
+}
+
+body {
+  @apply bg-bg-dark text-slate-200;
+}
+
 /*
   Add your own components and import them like this:
   @import "components/my_new_component";

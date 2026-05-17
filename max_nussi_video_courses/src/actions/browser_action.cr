@@ -24,6 +24,14 @@ abstract class BrowserAction < Lucky::Action
   # flow.visit Me::Show, as: UserFactory.create
   include Auth::TestBackdoor
 
+  before set_locale
+
+  private def set_locale
+    Rosetta.locale = (params.get?(:locale) || session.get?(:locale) || "en").to_s
+    session.set(:locale, Rosetta.locale.to_s)
+    continue
+  end
+
   # By default all actions that inherit 'BrowserAction' require sign in.
   #
   # You can remove the 'include Auth::RequireSignIn' below to allow anyone to

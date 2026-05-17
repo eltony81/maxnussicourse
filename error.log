@@ -1,0 +1,671 @@
+In src/start_server.cr:17:12
+
+ 17 | app_server.listen
+                 ^-----
+Error: instantiating 'AppServer#listen()'
+
+
+In src/app_server.cr:24:12
+
+ 24 | server.listen(host, port, reuse_port: false)
+             ^-----
+Error: instantiating 'HTTP::Server#listen(String, Int32, reuse_port: Bool)'
+
+
+In /usr/share/crystal/src/http/server.cr:445:5
+
+ 445 | listen
+       ^-----
+Error: instantiating 'listen()'
+
+
+In /usr/share/crystal/src/http/server.cr:465:9
+
+ 465 | loop do
+       ^---
+Error: instantiating 'loop()'
+
+
+In /usr/share/crystal/src/http/server.cr:465:9
+
+ 465 | loop do
+       ^---
+Error: instantiating 'loop()'
+
+
+In /usr/share/crystal/src/http/server.cr:474:13
+
+ 474 | dispatch(io)
+       ^-------
+Error: instantiating 'dispatch(IO+)'
+
+
+In /usr/share/crystal/src/http/server.cr:451:5
+
+ 451 | spawn handle_client(io)
+       ^
+Error: expanding macro
+
+
+There was a problem expanding macro 'spawn'
+
+Called macro defined in /usr/share/crystal/src/concurrent.cr:121:1
+
+ 121 | macro spawn(call, *, name = nil, same_thread = false, &block)
+
+Which expanded to:
+
+    1 |   
+    2 | 
+    3 |   
+    4 |     ->(
+    5 |       
+    6 |         __arg0 : typeof(io),
+    7 |       
+    8 |       
+    9 |       ) {
+   10 |       spawn(name: nil, same_thread: false) do
+ > 11 |         handle_client(
+   12 |           
+   13 |             __arg0,
+   14 |           
+   15 |           
+   16 |         )
+   17 |       end
+   18 |       }.call(
+   19 |         
+   20 |           io,
+   21 |         
+   22 |         
+   23 |       )
+   24 |   
+Error: instantiating 'handle_client(IO+)'
+
+
+In /usr/share/crystal/src/http/server.cr:521:16
+
+ 521 | @processor.process(io, io)
+                  ^------
+Error: instantiating 'HTTP::Server::RequestProcessor#process(IO+, IO+)'
+
+
+In /usr/share/crystal/src/http/server/request_processor.cr:57:13
+
+ 57 | Log.with_context do
+          ^-----------
+Error: instantiating 'Log#with_context()'
+
+
+In /usr/share/crystal/src/log/main.cr:124:16
+
+ 124 | self.class.with_context(**kwargs) do
+                  ^-----------
+Error: instantiating 'Log.with_context()'
+
+
+In /usr/share/crystal/src/log/main.cr:124:16
+
+ 124 | self.class.with_context(**kwargs) do
+                  ^-----------
+Error: instantiating 'Log.with_context()'
+
+
+In /usr/share/crystal/src/http/server/request_processor.cr:57:13
+
+ 57 | Log.with_context do
+          ^-----------
+Error: instantiating 'Log#with_context()'
+
+
+In /usr/share/crystal/src/http/server/request_processor.cr:58:20
+
+ 58 | @handler.call(context)
+               ^---
+Error: instantiating '(HTTP::Handler | Proc(HTTP::Server::Context, Nil))#call(HTTP::Server::Context)'
+
+
+In /usr/share/crystal/src/http/server/handlers/compress_handler.cr:14:5
+
+ 14 | {% if flag?(:without_zlib) %}
+      ^
+Error: expanding macro
+
+
+There was a problem expanding macro 'macro_140019920937680'
+
+Called macro defined in /usr/share/crystal/src/http/server/handlers/compress_handler.cr:14:5
+
+ 14 | {% if flag?(:without_zlib) %}
+
+Which expanded to:
+
+   1 | 
+   2 |       context.response.output = CompressIO.new(context.response.output, context)
+ > 3 |       call_next(context)
+   4 |     
+Error: instantiating 'call_next(HTTP::Server::Context)'
+
+
+In /usr/share/crystal/src/http/server/handler.cr:30:20
+
+ 30 | next_handler.call(context)
+                   ^---
+Error: instantiating '(HTTP::Handler | Proc(HTTP::Server::Context, Nil))#call(HTTP::Server::Context)'
+
+
+In /usr/share/crystal/src/http/server/handlers/error_handler.cr:18:5
+
+ 18 | call_next(context)
+      ^--------
+Error: instantiating 'call_next(HTTP::Server::Context)'
+
+
+In /usr/share/crystal/src/http/server/handler.cr:30:20
+
+ 30 | next_handler.call(context)
+                   ^---
+Error: instantiating '(HTTP::Handler | Proc(HTTP::Server::Context, Nil))#call(HTTP::Server::Context)'
+
+
+In /usr/share/crystal/src/http/server/handlers/log_handler.cr:17:7
+
+ 17 | call_next(context)
+      ^--------
+Error: instantiating 'call_next(HTTP::Server::Context)'
+
+
+In /usr/share/crystal/src/http/server/handler.cr:30:20
+
+ 30 | next_handler.call(context)
+                   ^---
+Error: instantiating '(HTTP::Handler | Proc(HTTP::Server::Context, Nil))#call(HTTP::Server::Context)'
+
+
+In lib/lucky/src/charms/static_file_handler.cr:5:5
+
+ 5 | super(context)
+     ^----
+Error: instantiating 'super(HTTP::Server::Context)'
+
+
+In /usr/share/crystal/src/http/server/handlers/static_file_handler.cr:45:5
+
+ 45 | check_request_method!(context) || return
+      ^--------------------
+Error: instantiating 'check_request_method!(HTTP::Server::Context)'
+
+
+In /usr/share/crystal/src/http/server/handlers/static_file_handler.cr:75:7
+
+ 75 | call_next(context)
+      ^--------
+Error: instantiating 'call_next(HTTP::Server::Context)'
+
+
+In /usr/share/crystal/src/http/server/handler.cr:30:20
+
+ 30 | next_handler.call(context)
+                   ^---
+Error: instantiating '(HTTP::Handler | Proc(HTTP::Server::Context, Nil))#call(HTTP::Server::Context)'
+
+
+In /usr/share/crystal/src/http/server/handlers/static_file_handler.cr:45:5
+
+ 45 | check_request_method!(context) || return
+      ^--------------------
+Error: instantiating 'check_request_method!(HTTP::Server::Context)'
+
+
+In /usr/share/crystal/src/http/server/handlers/static_file_handler.cr:75:7
+
+ 75 | call_next(context)
+      ^--------
+Error: instantiating 'call_next(HTTP::Server::Context)'
+
+
+In /usr/share/crystal/src/http/server/handler.cr:30:20
+
+ 30 | next_handler.call(context)
+                   ^---
+Error: instantiating '(HTTP::Handler | Proc(HTTP::Server::Context, Nil))#call(HTTP::Server::Context)'
+
+
+In /usr/share/crystal/src/http/server/handlers/websocket_handler.cr:25:14
+
+ 25 | return call_next context
+             ^--------
+Error: instantiating 'call_next(HTTP::Server::Context)'
+
+
+In /usr/share/crystal/src/http/server/handler.cr:30:20
+
+ 30 | next_handler.call(context)
+                   ^---
+Error: instantiating '(HTTP::Handler | Proc(HTTP::Server::Context, Nil))#call(HTTP::Server::Context)'
+
+
+In lib/lucky/src/lucky/dev_asset_cache_handler.cr:31:5
+
+ 31 | call_next(context)
+      ^--------
+Error: instantiating 'call_next(HTTP::Server::Context)'
+
+
+In /usr/share/crystal/src/http/server/handler.cr:30:20
+
+ 30 | next_handler.call(context)
+                   ^---
+Error: instantiating '(HTTP::Handler | Proc(HTTP::Server::Context, Nil))#call(HTTP::Server::Context)'
+
+
+In lib/lucky/src/lucky/error_handler.cr:15:5
+
+ 15 | call_next(context)
+      ^--------
+Error: instantiating 'call_next(HTTP::Server::Context)'
+
+
+In /usr/share/crystal/src/http/server/handler.cr:30:20
+
+ 30 | next_handler.call(context)
+                   ^---
+Error: instantiating '(HTTP::Handler | Proc(HTTP::Server::Context, Nil))#call(HTTP::Server::Context)'
+
+
+In lib/lucky/src/lucky/force_ssl_handler.cr:37:7
+
+ 37 | call_next(context)
+      ^--------
+Error: instantiating 'call_next(HTTP::Server::Context)'
+
+
+In /usr/share/crystal/src/http/server/handler.cr:30:20
+
+ 30 | next_handler.call(context)
+                   ^---
+Error: instantiating '(HTTP::Handler | Proc(HTTP::Server::Context, Nil))#call(HTTP::Server::Context)'
+
+
+In lib/lucky/src/lucky/http_method_override_handler.cr:11:5
+
+ 11 | call_next(context)
+      ^--------
+Error: instantiating 'call_next(HTTP::Server::Context)'
+
+
+In /usr/share/crystal/src/http/server/handler.cr:30:20
+
+ 30 | next_handler.call(context)
+                   ^---
+Error: instantiating '(HTTP::Handler | Proc(HTTP::Server::Context, Nil))#call(HTTP::Server::Context)'
+
+
+In lib/lucky/src/lucky/log_handler.cr:29:7
+
+ 29 | call_next(context)
+      ^--------
+Error: instantiating 'call_next(HTTP::Server::Context)'
+
+
+In /usr/share/crystal/src/http/server/handler.cr:30:20
+
+ 30 | next_handler.call(context)
+                   ^---
+Error: instantiating '(HTTP::Handler | Proc(HTTP::Server::Context, Nil))#call(HTTP::Server::Context)'
+
+
+In lib/lucky/src/lucky/maximum_request_size_handler.cr:22:12
+
+ 22 | return call_next(context) unless settings.enabled
+             ^--------
+Error: instantiating 'call_next(HTTP::Server::Context)'
+
+
+In /usr/share/crystal/src/http/server/handler.cr:30:20
+
+ 30 | next_handler.call(context)
+                   ^---
+Error: instantiating '(HTTP::Handler | Proc(HTTP::Server::Context, Nil))#call(HTTP::Server::Context)'
+
+
+In lib/lucky/src/lucky/remote_ip_handler.cr:26:5
+
+ 26 | call_next(context)
+      ^--------
+Error: instantiating 'call_next(HTTP::Server::Context)'
+
+
+In /usr/share/crystal/src/http/server/handler.cr:30:20
+
+ 30 | next_handler.call(context)
+                   ^---
+Error: instantiating '(HTTP::Handler | Proc(HTTP::Server::Context, Nil))#call(HTTP::Server::Context)'
+
+
+In lib/lucky/src/lucky/request_id_handler.cr:24:5
+
+ 24 | call_next(context)
+      ^--------
+Error: instantiating 'call_next(HTTP::Server::Context)'
+
+
+In /usr/share/crystal/src/http/server/handler.cr:30:20
+
+ 30 | next_handler.call(context)
+                   ^---
+Error: instantiating '(HTTP::Handler | Proc(HTTP::Server::Context, Nil))#call(HTTP::Server::Context)'
+
+
+In lib/lucky/src/lucky/route_handler.cr:22:52
+
+ 22 | handler.payload.new(context, handler.params).perform_action
+                                                   ^-------------
+Error: instantiating 'Lucky::Action+#perform_action()'
+
+
+In lib/lucky/src/lucky/renderable.cr:130:16
+
+ 130 | response = call
+                  ^---
+Error: instantiating 'call()'
+
+
+There was a problem expanding macro 'match'
+
+Called macro defined in lib/lucky/src/lucky/routable.cr:86:3
+
+ 86 | macro match(method, path)
+
+Which expanded to:
+
+    1 |     
+    2 | 
+    3 |     
+    4 | 
+    5 |     add_route(:get, "/", Home::Index)
+    6 | 
+ >  7 |     setup_call_method(begin
+    8 | begin
+    9 |   if current_user?
+   10 |     redirect(Me::Show)
+   11 |   else
+   12 |     courses = (CourseQuery.new.featured(true)).created_at.desc_order
+   13 |     html(Home::IndexPage, courses: courses)
+   14 |   end
+   15 | end end)
+   16 |   
+Error: expanding macro
+
+
+There was a problem expanding macro 'setup_call_method'
+
+Called macro defined in lib/lucky/src/lucky/routable.cr:101:3
+
+ 101 | macro setup_call_method(body)
+
+Which expanded to:
+
+    1 |     # Return a response with `html`, `redirect`, or `json` at the end of your action.
+    2 |     # Ensure all conditionals (like if/else) return a response with html, redirect, json, etc.
+    3 |     private def action_call_body : Lucky::Response
+    4 |       begin
+    5 |   if current_user?
+    6 |     redirect(Me::Show)
+    7 |   else
+    8 |     courses = (CourseQuery.new.featured(true)).created_at.desc_order
+    9 |     html(Home::IndexPage, courses: courses)
+   10 |   end
+   11 | end
+   12 |     end
+   13 | 
+   14 |     def call : Lucky::Response
+   15 |       # Ensure clients_desired_format is cached by calling it
+   16 |       clients_desired_format
+   17 | 
+   18 |       __temp_196 = run_before_pipes
+   19 | 
+   20 |       __temp_197 = if __temp_196.is_a?(Lucky::Response)
+   21 |         __temp_196
+   22 |       else
+ > 23 |         action_call_body
+   24 |       end
+   25 | 
+   26 |       __temp_196 = run_after_pipes
+   27 | 
+   28 |       if __temp_196.is_a?(Lucky::Response)
+   29 |         __temp_196
+   30 |       else
+   31 |         __temp_197
+   32 |       end
+   33 |     end
+   34 |   
+Error: instantiating 'action_call_body()'
+
+
+There was a problem expanding macro 'setup_call_method'
+
+Called macro defined in lib/lucky/src/lucky/routable.cr:101:3
+
+ 101 | macro setup_call_method(body)
+
+Which expanded to:
+
+    1 |     # Return a response with `html`, `redirect`, or `json` at the end of your action.
+    2 |     # Ensure all conditionals (like if/else) return a response with html, redirect, json, etc.
+    3 |     private def action_call_body : Lucky::Response
+    4 |       begin
+    5 |   if current_user?
+    6 |     redirect(Me::Show)
+    7 |   else
+    8 |     courses = (CourseQuery.new.featured(true)).created_at.desc_order
+ >  9 |     html(Home::IndexPage, courses: courses)
+   10 |   end
+   11 | end
+   12 |     end
+   13 | 
+   14 |     def call : Lucky::Response
+   15 |       # Ensure clients_desired_format is cached by calling it
+   16 |       clients_desired_format
+   17 | 
+   18 |       __temp_196 = run_before_pipes
+   19 | 
+   20 |       __temp_197 = if __temp_196.is_a?(Lucky::Response)
+   21 |         __temp_196
+   22 |       else
+   23 |         action_call_body
+   24 |       end
+   25 | 
+   26 |       __temp_196 = run_after_pipes
+   27 | 
+   28 |       if __temp_196.is_a?(Lucky::Response)
+   29 |         __temp_196
+   30 |       else
+   31 |         __temp_197
+   32 |       end
+   33 |     end
+   34 |   
+Error: expanding macro
+
+
+There was a problem expanding macro 'html'
+
+Called macro defined in lib/lucky/src/lucky/renderable.cr:46:3
+
+ 46 | macro html(page_class = nil, _with_status_code = 200, **assigns)
+
+Which expanded to:
+
+    1 |     
+    2 |     
+    3 |     
+    4 | 
+    5 |     # Found in Home::Index
+    6 |     view = Home::IndexPage.new(
+    7 |       context: context,
+    8 |       
+    9 |         courses: courses,
+   10 |       
+   11 |       
+   12 |         current_user: current_user,
+   13 |       
+   14 |     )
+   15 |     Lucky::TextResponse.new(
+   16 |       context,
+   17 |       html_content_type,
+ > 18 |       view.perform_render,
+   19 |       status: 200,
+   20 |       debug_message: log_message(view),
+   21 |       enable_cookies: enable_cookies?
+   22 |     )
+   23 |   
+Error: instantiating 'Home::IndexPage#perform_render()'
+
+
+In lib/lucky/src/lucky/html_builder.cr:30:5
+
+ 30 | render
+      ^-----
+Error: instantiating 'render()'
+
+
+In src/pages/marketing_layout.cr:14:5
+
+ 14 | html lang: "en" do
+      ^---
+Error: instantiating 'html(lang: String)'
+
+
+In src/pages/marketing_layout.cr:14:5
+
+ 14 | html lang: "en" do
+      ^---
+Error: instantiating 'html(lang: String)'
+
+
+In src/pages/marketing_layout.cr:17:7
+
+ 17 | body class: "bg-black text-white antialiased font-sans" do
+      ^---
+Error: instantiating 'body(class: String)'
+
+
+In src/pages/marketing_layout.cr:17:7
+
+ 17 | body class: "bg-black text-white antialiased font-sans" do
+      ^---
+Error: instantiating 'body(class: String)'
+
+
+In src/pages/marketing_layout.cr:21:9
+
+ 21 | render_footer
+      ^------------
+Error: instantiating 'render_footer()'
+
+
+In src/pages/marketing_layout.cr:73:5
+
+ 73 | footer class: "bg-zinc-950 py-20 border-t border-white/5" do
+      ^-----
+Error: instantiating 'footer(class: String)'
+
+
+In src/pages/marketing_layout.cr:73:5
+
+ 73 | footer class: "bg-zinc-950 py-20 border-t border-white/5" do
+      ^-----
+Error: instantiating 'footer(class: String)'
+
+
+In src/pages/marketing_layout.cr:74:7
+
+ 74 | div class: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" do
+      ^--
+Error: instantiating 'div(class: String)'
+
+
+In src/pages/marketing_layout.cr:74:7
+
+ 74 | div class: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" do
+      ^--
+Error: instantiating 'div(class: String)'
+
+
+In src/pages/marketing_layout.cr:75:9
+
+ 75 | div class: "flex flex-col md:flex-row justify-between items-center space-y-8 md:space-y-0" do
+      ^--
+Error: instantiating 'div(class: String)'
+
+
+In src/pages/marketing_layout.cr:75:9
+
+ 75 | div class: "flex flex-col md:flex-row justify-between items-center space-y-8 md:space-y-0" do
+      ^--
+Error: instantiating 'div(class: String)'
+
+
+In src/pages/marketing_layout.cr:99:11
+
+ 99 | nav do
+      ^--
+Error: instantiating 'nav()'
+
+
+In src/pages/marketing_layout.cr:99:11
+
+ 99 | nav do
+      ^--
+Error: instantiating 'nav()'
+
+
+In src/pages/marketing_layout.cr:100:13
+
+ 100 | ul class: "flex flex-wrap justify-center gap-x-8 gap-y-4" do
+       ^-
+Error: instantiating 'ul(class: String)'
+
+
+In src/pages/marketing_layout.cr:100:13
+
+ 100 | ul class: "flex flex-wrap justify-center gap-x-8 gap-y-4" do
+       ^-
+Error: instantiating 'ul(class: String)'
+
+
+In src/pages/marketing_layout.cr:105:15
+
+ 105 | li { link (current_user? ? r("nav.dashboard").t : r("nav.log_in").t), to: (current_user? ? Me::Show : SignIns::New), class: "text-xs font-bold tracking-widest text-zinc-600 hover:text-white transition uppercase" }
+       ^-
+Error: instantiating 'li()'
+
+
+In src/pages/marketing_layout.cr:105:15
+
+ 105 | li { link (current_user? ? r("nav.dashboard").t : r("nav.log_in").t), to: (current_user? ? Me::Show : SignIns::New), class: "text-xs font-bold tracking-widest text-zinc-600 hover:text-white transition uppercase" }
+       ^-
+Error: instantiating 'li()'
+
+
+In src/pages/marketing_layout.cr:105:20
+
+ 105 | li { link (current_user? ? r("nav.dashboard").t : r("nav.log_in").t), to: (current_user? ? Me::Show : SignIns::New), class: "text-xs font-bold tracking-widest text-zinc-600 hover:text-white transition uppercase" }
+            ^---
+Error: instantiating 'link(String, to: BrowserAction+.class, class: String)'
+
+
+In lib/lucky/src/lucky/tags/link_helpers.cr:38:5
+
+ 38 | link(**html_options, to: to, attrs: attrs) do
+      ^---
+Error: instantiating 'link(class: String, to: BrowserAction+.class, attrs: Array(Symbol))'
+
+
+In lib/lucky/src/lucky/tags/link_helpers.cr:48:33
+
+ 48 | link(**html_options, to: to.route, attrs: attrs) do
+                                  ^----
+Error: wrong number of arguments for 'Admin::Courses::Edit.route' (given 0, expected 1..2)
+
+Overloads are:
+ - Admin::Courses::Edit.route(course_id, anchor : String | ::Nil = nil)

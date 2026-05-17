@@ -92,6 +92,10 @@ class Admin::Courses::IndexPage < AdminLayout
             para course.title, class: "text-lg font-black tracking-tight text-white mb-1"
             div class: "flex items-center space-x-4" do
               para course.category, class: "text-xs font-bold tracking-widest text-zinc-500 uppercase"
+              if dur = course.duration
+                span "•", class: "text-zinc-800"
+                span dur, class: "text-[10px] font-bold tracking-widest text-zinc-600 uppercase"
+              end
               if url = course.video_url
                 button "VIEW VIDEO", 
                        "@click": "playVideo('#{url}', '#{course.video_format || "mp4"}')",

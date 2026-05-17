@@ -16,10 +16,10 @@ class Seed::SampleData < LuckyTask::Task
     # Create admin user
     User::SaveOperation.create!(
       email: "admin@example.com",
-      encrypted_password: Authentic.generate_encrypted_password("rotaderp173364"),
+      encrypted_password: Authentic.generate_encrypted_password("password"),
       admin: true
     )
-    puts "Admin user created: admin@example.com / rotaderp173364"
+    puts "Admin user created: admin@example.com / password"
 
     create_course(
       title: "Blues Lead Guitar",
@@ -85,7 +85,7 @@ class Seed::SampleData < LuckyTask::Task
   end
 
   private def create_course(title, description, category, duration, image_url, video_url, featured)
-    SaveCourse.create!(
+    course = SaveCourse.create!(
       title: title,
       description: description,
       category: category,
@@ -94,5 +94,15 @@ class Seed::SampleData < LuckyTask::Task
       video_url: video_url,
       featured: featured
     )
+
+    # Add sample lessons
+    3.times do |i|
+      SaveLesson.create!(
+        title: "Lesson #{i + 1} for #{title}",
+        video_url: "https://example.com/lessons/#{course.id}/#{i}",
+        position: i + 1,
+        course_id: course.id
+      )
+    end
   end
 end

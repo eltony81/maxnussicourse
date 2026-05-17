@@ -32,6 +32,8 @@ dependencies:
     version: ~> 1.6.1
   awscr-s3:
     github: taylorfinnell/awscr-s3
+  rosetta:
+    github: wout/rosetta
 development_dependencies:
   lucky_flow:
     github: luckyframework/lucky_flow
